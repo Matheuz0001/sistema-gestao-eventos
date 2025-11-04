@@ -13,14 +13,12 @@ class EventoController extends Controller
      */
     public function index()
     {
-        // CORREÇÃO AQUI:
-        // Buscamos todos os eventos do banco de dados e retornamos como JSON.
+    
+        // Busca todos os eventos do banco de dados e retorna como JSON.
         return Evento::all();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    
     public function store(Request $request)
     {
         $validatedData = $request->validate([
@@ -39,17 +37,11 @@ class EventoController extends Controller
         return response()->json($evento, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Evento $evento)
     {
         return $evento;
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Evento $evento)
     {
         // Verifica se o usuário autenticado é o organizador do evento
@@ -72,11 +64,9 @@ class EventoController extends Controller
         return response()->json($evento);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(Evento $evento)
     {
-        // Implementar lógica de deleção aqui no futuro
+        // Implementar lógica de delete aqui 
     }
 }
